@@ -1,0 +1,277 @@
+/* Project Structure Styles */
+.project-item {
+    background: #2A2B32;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 4px 0;
+}
+
+.project-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #404040;
+}
+
+.project-header i {
+    /* color: #f4d03f; */
+    font-size: 16px;
+}
+
+.project-name {
+    font-weight: 500;
+    color: #fff;
+}
+
+.file-list {
+    padding-left: 8px;
+}
+
+.file-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 16px;
+    position: relative;
+}
+
+/* Add vertical line to show hierarchy */
+.file-group::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #404040;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Add horizontal line to connect to vertical line */
+.file-item::before {
+    content: '';
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    width: 8px;
+    height: 1px;
+    background: #404040;
+}
+
+/* Remove lines from first level items */
+.file-list > .file-group > .file-item::before {
+    display: none;
+}
+
+.file-item:hover {
+    background: #363636;
+}
+
+.file-item i {
+    width: 16px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.file-item span {
+    font-size: 14px;
+    color: #ECECF1;
+}
+
+/* File type colors */
+.file-item i.fa-folder {
+    /* color: #f4d03f; */
+}
+
+.file-item i.fa-file-code {
+    /* color: #3498db; */
+}
+
+.file-item i.fa-file-alt {
+    /* color: #95a5a6; */
+}
+
+.file-item i.fa-image {
+    /* color: #e74c3c; */
+}
+
+/* Hover effects */
+.file-item:hover {
+    background: #363636;
+    transform: translateX(4px);
+}
+
+/* Folder spacing */
+.file-item.folder {
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+.file-item.folder + .file-group {
+    margin-top: 4px;
+    margin-bottom: 12px;
+}
+
+/* Active/selected state */
+.file-item.active {
+    background: #404040;
+    color: #fff;
+}
+
+/* Folder items */
+.file-item.folder {
+    font-weight: 500;
+}
+
+/* Animation */
+.project-item {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Ensure content fits in sidebar */
+.history-item-content {
+    width: 100%;
+}
+.project-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.project-header i {
+    /* color: #f4d03f; */
+    font-size: 16px;
+}
+
+.project-tree {
+    font-size: 14px;
+    padding-left: 4px;
+}
+
+.tree-item {
+    padding: 4px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    position: relative;
+}
+
+.tree-item i {
+    width: 16px;
+    text-align: center;
+}
+
+.tree-children {
+    padding-left: 24px;
+    position: relative;
+    margin-top: 4px;
+    width: 100%;
+}
+
+/* Vertical lines for tree structure */
+.tree-children::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 8px;
+    width: 1px;
+    background: #4d4d4f;
+}
+
+.tree-item {
+    position: relative;
+}
+
+/* Horizontal lines for tree structure */
+.tree-children .tree-item::before {
+    content: '';
+    position: absolute;
+    left: -17px;
+    top: 12px;
+    width: 16px;
+    height: 1px;
+    background: #4d4d4f;
+}
+
+/* Colors for different file types */
+.text-yellow {
+    /* color: #f4d03f !important; */
+}
+
+.text-blue {
+    /* color: #3498db !important; */
+}
+
+.text-purple {
+    /* color: #9b59b6 !important; */
+}
+
+.text-orange {
+    /* color: #e67e22 !important; */
+}
+
+.text-gray {
+    /* color: #95a5a6 !important; */
+}
+
+/* Hover effects */
+.tree-item:hover > span {
+    color: #fff;
+}
+
+/* Animations */
+.project-tree {
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Make sure tree doesn't overflow */
+.history-item-content {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Indentation guides */
+.tree-children .tree-item:last-child::before {
+    background: #4d4d4f;
+}
+
+.tree-children .tree-item:last-child > .tree-children::before {
+    bottom: 0;
+}

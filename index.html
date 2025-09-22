@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoshiyar AI</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="css/loading.css">
+    <link rel="stylesheet" href="css/font-modal.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/project-tree.css">
+    <link rel="stylesheet" href="css/editor.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="shortcut icon" href="brand.png" type="image/x-icon">
+<script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jodit/es2021/jodit.min.css">
+<script src="https://cdn.jsdelivr.net/npm/jodit/es2021/jodit.min.js"></script>
+
+
+
+</head>
+<body>
+    <div class="bg-elements">
+        <div class="bg-circle circle-1"></div>
+        <div class="bg-circle circle-2"></div>
+        <div class="bg-circle circle-3"></div>
+    </div>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <!-- <div class="account">
+               
+                    <img src="https://api.dicebear.com/9.x/icons/svg?seed=Abdul" alt="">
+                
+                <div class="info">
+                    <span>Abdul Wasay</span>
+                    <span>02-134241-067</span>
+                </div>
+             
+            </div> -->
+                   <div class="sidebar-header">
+
+                <button class="new-chat">
+                    <i class="fas fa-plus"></i>
+                    New chat
+                </button>
+            </div>
+                 <div id="close-chat" class="sidebar-header">
+                <button class="close-chat">
+                 <i class="fa-solid fa-xmark"></i>
+                    Close chat
+                </button>
+            </div>
+                  <div class="sidebar-header">
+                <button class="search-chat">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search here">
+                    
+                </button>
+            </div>
+               <div class="sidebar-header">
+                <div class="filter-options">
+                    <div class="filter-button" id="chats">
+                        <i class="fas fa-comments"></i>
+                        <!-- <span>Chats</span> -->
+                    </div>
+                    <div class="filter-button" id="projects">
+                        <i class="fas fa-folder"></i>
+                        <!-- <span>Project/s</span> -->
+                    </div>
+                    <div class="filter-button" id="assignments">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-history">
+                <!-- Chat history items will be added here dynamically -->
+            </div>
+           
+        </aside>
+        
+        <main class="chat-main">
+            <div class="chat-header">
+                <button class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo">
+                    <img src="hoshiar.png" alt="">
+                    <span>Hoshiyar AI</span>
+                </div>
+              
+            </div>
+                   <div class="projectContainer">
+                    <div class="presentation">
+                        <span> 📘 No file selected</span>
+                    </div>
+                    <textarea name="" id="board" ></textarea>
+       
+            </div>
+                   <div class="codeContainer">
+                    <div class="explaination"></div>
+                    <textarea name="" id="editor" placeholder= "Select any file to view, edit code"></textarea>
+                <!-- <span>What do you want to do?</span>
+                <div class="actionsOnProject">
+                    <div class="actions">
+                        <i class="fa-solid fa-code"></i>
+                        Open in Code Editor
+                    </div>  
+                    <div class="actions">
+                        <i class="fa-solid fa-comments"></i>
+                        Chat on project</div>  
+                    <div class="actions">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        Create Documentaton</div>  
+                    <div class="actions">
+                        <i class="fa-solid fa-share-nodes"></i>
+                        Share with friends</div>  
+                                     
+                </div> -->
+            </div>
+            <div class="welcomeContainer">
+                           <span class="welcome-title">How can i assist you today</span>
+                             <div class="callToActions">
+                    <button>
+                        <img src="https://cdn-icons-png.flaticon.com/128/2540/2540832.png" alt="">
+                        Trending news
+                    </button>
+                    <button>
+                        <img src="https://cdn-icons-png.flaticon.com/128/3837/3837442.png" alt="">
+                        Handwritten assignment</button>
+                    <button>
+                        <img src="https://cdn-icons-png.flaticon.com/128/4470/4470351.png" alt="">
+                        Write a resume</button>
+                    <button>
+                        <img src="https://cdn-icons-png.flaticon.com/128/6711/6711921.png" alt="">
+                        Generate PDF</button>
+                    <button>
+                        <img src="https://cdn-icons-png.flaticon.com/128/172/172546.png" alt="">
+                       Python URL Shortern</button>
+                    <button>
+                        <img src="https://cdn-icons-png.flaticon.com/128/14776/14776979.png" alt="">
+                        YT Video Description</button>
+                    <button>
+                        <img src="https://cdn-icons-png.flaticon.com/128/1436/1436690.png" alt="">
+                        Latest CS jobs</button>
+                    <button>
+                        <img src="https://cdn-icons-png.flaticon.com/128/919/919854.png" alt="">
+                        CRUD in Java </button>
+
+                </div>
+     
+                <div class="promptArea">
+                    <textarea name="" id="prompt" placeholder="Do anything you want..."></textarea>
+                    <div class="btnArea">
+                        <div class="left">
+                        <button id="fontSelect">
+                     <i class="fa-solid fa-font"></i>
+                 </button>
+                 <button type="button" id="magic">
+                     <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+                    <!-- <button type="button" id="files">
+           <i class="fa-solid fa-paperclip"></i>
+         </button> 
+                        <button type="button" id="library">
+            <i class="fa-solid fa-rectangle-list"></i>
+         </button>
+                    <button type="button" id="todos">
+            <i class="fa-solid fa-list"></i>
+         </button>
+                      
+              <button type="button" id="bookmark">
+            <i class="fa-solid fa-bookmark"></i>
+         </button>  -->
+           
+                        </div>
+                        <div class="right">
+                            <!-- <select name="" id="modelSelector">
+                                <option value="">Gemini Pro</option>
+                                <option value="">GPT OSS</option>
+                                <option value="">Deep Seek</option>
+                                <option value="">Qwen Coder</option>
+                                <option value="">Llama 3.3</option>
+                                <option value="">Kimi Dev</option>
+                                
+                            </select> -->
+                          
+                       <button id="sendToAgent">
+                     <i class="fas fa-paper-plane"></i>
+                 </button>
+                        </div>
+                    </div>
+                </div>
+   
+            </div>
+            <div class="chat-messages" id="chatMessages">
+         
+            </div>
+
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                 
+                    <textarea id="userInput" rows="1" placeholder="Message AI Assistant..."></textarea>
+                
+                            
+           
+             
+                         <button id="sendButton">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="input-footer">
+                    <p class="disclaimer">AI Assistant may produce inaccurate information.</p>
+                </div>
+            </div>
+                  <div class="chat-actions">
+             
+                            
+           
+             
+                         <button>
+                        <i class="fa-solid fa-robot"></i>
+                        <span>
+
+                            Chat
+                        </span>
+                    </button>
+             <button>
+                     <i class="fa-solid fa-star"></i>
+                     <span>
+                         Save
+
+                     </span>
+                    </button>
+                         <button id="explain">
+                        <i class="fa-solid fa-circle-question"></i>
+                        <span>
+                            Explain
+
+                        </span>
+                    </button>
+                <button id="copy">
+                       <i class="fa-solid fa-copy"></i>
+                       <span>
+
+                           Copy
+                       </span>
+                    </button>
+            </div>
+      
+             
+                         <button class="export-pdf">
+                      <i class="fa-solid fa-file-pdf"></i>
+                        <span>
+
+                           Export PDF
+                        </span>
+                    </button>
+      
+            
+           
+        </main>
+    </div>
+        <div class="loading-modal">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-dot"></div>
+            </div>
+            <div class="loading-text">Processing your request...</div>
+        </div>
+    </div>
+
+    <!-- Font Selection Modal -->
+    <div class="font-modal" id="fontModal">
+        <div class="font-modal-content">
+            <div class="font-modal-header">
+                <h3>Select Hand Writng</h3>
+                <button class="font-modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="font-modal-body">
+                <div class="font-group">
+                    <h4>Free Writngs</h4>
+                    <div class="font-options">
+                        <div class="font-item" id="edu-nsw-act-cursive" data-writing="Edu NSW ACT Cursive">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Edu NSW ACT Cursive</span>
+                        </div>
+                        <div class="font-item" id="playwrite-ca" data-writing="Playwrite CA">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Playwrite CA</span>
+                        </div>
+                        <div class="font-item" id="shadows-into-light" data-writing="Shadows Into Light">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Shadows Into Light</span>
+                        </div>
+                        <div class="font-item" id="indie-flower" data-writing="Indie Flower">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Indie Flower</span>
+                        </div>
+                        <div class="font-item" id="patrick-hand" data-writing="Patrick Hand">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Patrick Hand</span>
+                        </div>
+                        <div class="font-item" id="italianno" data-writing="Italianno">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Italianno</span>
+                        </div>
+                       
+                        <div class="font-item" id="kalam" data-writing="Kalam">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Kalam</span>
+                        </div>
+                        <div class="font-item" id="klee-one" data-writing="Klee One">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Klee One</span>
+                        </div>
+                        <div class="font-item" id="cedarville-cursive" data-writing="Cedarville Cursive">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Cedarville Cursive</span>
+                        </div>
+                    
+                         <div class="font-item" id="dancing-script" data-writing="Dancing Script">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Dancing Script</span>
+                        </div>
+
+                    
+                         <div class="font-item" id="swanky-and-moo-moo" data-writing="Swanky and Moo Moo">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Swanky and Moo Moo</span>
+                        </div>
+                         <div class="font-item" id="dawning-of-a-new-day" data-writing="Dawning of a New Day">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Dawning of a New Day</span>
+                        </div>
+                      <div class="font-item" id="homemade-apple" data-writing="Homemade Apple">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Homemade Apple</span>
+                        </div>
+                          <div class="font-item" id="gochi-hand" data-writing="Gochi Hand">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Gochi Hand</span>
+                        </div>
+                            <div class="font-item" id="reenie-beanie" data-writing="Reenie Beani">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Reenie Beani</span>
+                        </div>
+                         <div class="font-item" id="nanum-pen-script" data-writing="Nanum Pen Script">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Nanum Pen Script</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- <div class="font-group">
+                    <h4>Monospace</h4>
+                    <div class="font-options">
+                        <div class="font-item" style="font-family: 'Courier New'">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Courier New</span>
+                        </div>
+                        <div class="font-item" style="font-family: 'Consolas'">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Consolas</span>
+                        </div>
+                        <div class="font-item" style="font-family: monospace">
+                            <span class="font-preview">Aa</span>
+                            <span class="font-name">Monospace</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="font-size-control">
+                    <label>Font Size</label>
+                    <div class="size-buttons">
+                        <button class="size-btn" data-size="small">Small</button>
+                        <button class="size-btn active" data-size="medium">Medium</button>
+                        <button class="size-btn" data-size="large">Large</button>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </div>
+  
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+/* Responsive Styles */
+.mobile-menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: #ECECF1;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 8px;
+    margin-right: 10px;
+    border-radius: 4px;
+    z-index: 1001;
+    position: relative;
+}
+
+.mobile-menu-toggle:hover {
+    background: #2A2B32;
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    backdrop-filter: blur(2px);
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+.mobile-menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: #ECECF1;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px;
+    margin-right: 10px;
+    border-radius: 4px;
+}
+
+.mobile-menu-toggle:hover {
+    background: #2A2B32;
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+@media screen and (max-width: 1200px) {
+    .app-container {
+        width: 100%;
+    }
+    
+    .chat-main {
+        padding: 0 20px;
+    }
+}
+
+@media screen and (max-width: 992px) {
+
+}
+
+.mobile-menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: #ECECF1;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px;
+    margin-right: 10px;
+    border-radius: 4px;
+}
+
+.mobile-menu-toggle:hover {
+    background: #2A2B32;
+}
+
+@media screen and (max-width: 900px) {
+    .mobile-menu-toggle {
+        display: block !important;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+}
+
+@media screen and (max-width: 750px) {
+.promptArea{
+    width: 95% !important;
+
+}
+}
+
+@media screen and (max-width: 500px) {
+.welcome-title{
+    font-size: 18px !important;
+}
+#prompt{
+    font-size: 14px !important;
+
+}
+
+.logo{
+    padding: 7px !important;
+}
+
+.logo img{
+    width: 25px;
+    height: 25px;
+}
+
+.logo span{
+    font-size: small !important;
+}
+}
